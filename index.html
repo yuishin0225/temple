@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>瑞雲寺 | Zuiunji Temple</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1208;
+      --gold: #b8932a;
+      --gold-light: #d4aa4a;
+      --vermilion: #c0392b;
+      --cream: #f9f5ee;
+      --stone: #e8e0d0;
+      --moss: #4a5a3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(26,18,8,0.92);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; height: 64px;
+    }
+    .nav-logo {
+      color: var(--gold); font-size: 1.3rem; letter-spacing: .2em;
+    }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav a {
+      color: #e8d8b0; text-decoration: none; font-size: .85rem;
+      letter-spacing: .15em; font-family: 'Noto Sans JP', sans-serif;
+      transition: color .3s;
+    }
+    nav a:hover { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(20,12,4,.55) 0%, rgba(20,12,4,.2) 50%, rgba(20,12,4,.7) 100%),
+        url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 0 1rem;
+    }
+    .hero-kamon {
+      font-size: 3rem; color: var(--gold); margin-bottom: 1.5rem;
+      text-shadow: 0 0 40px rgba(184,147,42,.6);
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: #fff; font-weight: 300; letter-spacing: .35em;
+      text-shadow: 0 2px 20px rgba(0,0,0,.5);
+      line-height: 1.3;
+    }
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: #d4c090; font-size: .9rem; letter-spacing: .4em;
+    }
+    .hero-divider {
+      width: 80px; height: 1px; background: var(--gold);
+      margin: 2rem auto;
+    }
+    .hero-desc {
+      color: #e0d0b0; font-size: 1rem; letter-spacing: .1em;
+      max-width: 480px; line-height: 2;
+    }
+    .btn {
+      margin-top: 2.5rem;
+      display: inline-block; padding: .85rem 2.5rem;
+      border: 1px solid var(--gold); color: var(--gold);
+      font-family: 'Noto Sans JP', sans-serif;
+      letter-spacing: .2em; font-size: .85rem;
+      text-decoration: none; transition: all .3s;
+    }
+    .btn:hover { background: var(--gold); color: #1a1208; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 2rem; }
+    .section-label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: .75rem; letter-spacing: .4em; color: var(--gold);
+      text-transform: uppercase; margin-bottom: .8rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 300; letter-spacing: .25em;
+      line-height: 1.5;
+    }
+    .section-rule {
+      width: 50px; height: 1px; background: var(--gold);
+      margin: 1.5rem 0 2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .about-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center;
+    }
+    .about-text p {
+      line-height: 2.2; font-size: .95rem; color: #c8b890;
+      margin-bottom: 1.2rem;
+    }
+    .about-img {
+      border-radius: 2px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+    .about-img img { width: 100%; display: block; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--stone); text-align: center; }
+    .services-title-wrap { margin-bottom: 4rem; }
+    .cards {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: var(--cream);
+      padding: 2.5rem 2rem;
+      border-top: 3px solid var(--gold);
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+      transition: transform .3s;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .card h3 { font-size: 1.1rem; letter-spacing: .2em; margin-bottom: .8rem; }
+    .card p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: .82rem; color: #6a5a40; line-height: 1.9;
+    }
+
+    /* ── EVENTS ── */
+    .events { background: var(--cream); }
+    .events-inner { max-width: 860px; margin: 0 auto; }
+    .event-item {
+      display: flex; gap: 2rem; align-items: flex-start;
+      border-bottom: 1px solid #d0c8b0; padding: 1.8rem 0;
+    }
+    .event-date {
+      min-width: 80px; text-align: center;
+      background: var(--ink); color: var(--gold);
+      padding: .6rem .4rem; border-radius: 2px;
+    }
+    .event-date .month {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: .7rem; letter-spacing: .1em;
+    }
+    .event-date .day { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+    .event-body h4 { font-size: 1rem; letter-spacing: .15em; margin-bottom: .4rem; }
+    .event-body p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: .82rem; color: #6a5a40; line-height: 1.8;
+    }
+    .event-tag {
+      display: inline-block; margin-top: .5rem;
+      padding: .2rem .8rem; border: 1px solid var(--vermilion);
+      color: var(--vermilion); font-size: .7rem; letter-spacing: .1em;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* ── ACCESS ── */
+    .access { background: var(--ink); color: var(--cream); text-align: center; }
+    .access .section-title { color: #fff; }
+    .access-grid {
+      max-width: 900px; margin: 3rem auto 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      text-align: left;
+    }
+    .access-info h4 {
+      color: var(--gold); font-size: .85rem; letter-spacing: .2em;
+      margin-bottom: .6rem; font-family: 'Noto Sans JP', sans-serif;
+    }
+    .access-info p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: .88rem; color: #c8b890; line-height: 2;
+    }
+    .map-placeholder {
+      background: #2a2010; border: 1px solid #4a3a20;
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      color: #6a5a40; font-size: .85rem; letter-spacing: .1em;
+      font-family: 'Noto Sans JP', sans-serif; border-radius: 2px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0e0b05; color: #6a5a40;
+      text-align: center; padding: 2.5rem 1rem;
+      font-family: 'Noto Sans JP', sans-serif; font-size: .78rem;
+      letter-spacing: .1em;
+    }
+    footer .footer-logo { color: var(--gold); font-size: 1.1rem; margin-bottom: .5rem; }
+
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .access-grid  { grid-template-columns: 1fr; }
+      nav ul { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">瑞 雲 寺</div>
+  <ul>
+    <li><a href="#about">寺について</a></li>
+    <li><a href="#services">ご祈願</a></li>
+    <li><a href="#events">行事</a></li>
+    <li><a href="#access">アクセス</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-kamon">☸</div>
+  <h1>瑞 雲 寺</h1>
+  <p class="hero-sub">Zuiunji Temple  ·  創建 文禄三年</p>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">心を静め、自らと向き合う場所。<br>古の祈りが今も息づく聖地へ、ようこそ。</p>
+  <a href="#about" class="btn">寺について知る</a>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-label">About</p>
+      <h2 class="section-title">四百年の<br>祈りを紡ぐ</h2>
+      <div class="section-rule"></div>
+      <p>瑞雲寺は文禄三年（1594年）に開山され、以来四百余年にわたり地域の人々の心の拠り所として歩んでまいりました。</p>
+      <p>境内には樹齢三百年を超える大銀杏が立ち、四季折々の美しい風景が訪れる人々を迎えます。座禅・写経をはじめ、心を整えるためのさまざまな体験をご提供しております。</p>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=800&q=80" alt="境内の風景">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-title-wrap">
+    <p class="section-label">Services</p>
+    <h2 class="section-title">ご祈願・体験</h2>
+    <div class="section-rule" style="margin: 1.5rem auto 0;"></div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🪷</div>
+      <h3>座禅体験</h3>
+      <p>日常の喧騒を離れ、静寂の中で自己と向き合う座禅。初心者の方も丁寧にご指導いたします。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📜</div>
+      <h3>写経</h3>
+      <p>お経を書き写すことで、心を落ち着け集中力を高める写経体験。硯・筆を御用意しております。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🙏</div>
+      <h3>御祈祷</h3>
+      <p>家内安全・商売繁盛・厄除け・合格祈願など、さまざまなご祈願を承っております。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⛩️</div>
+      <h3>墓地・納骨</h3>
+      <p>永代供養墓・一般墓地のご案内。大切な方を末永くお守りいたします。</p>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="events-inner">
+    <p class="section-label">Events</p>
+    <h2 class="section-title">年中行事</h2>
+    <div class="section-rule"></div>
+
+    <div class="event-item">
+      <div class="event-date"><div class="month">JAN</div><div class="day">1</div></div>
+      <div class="event-body">
+        <h4>修正会（元旦法要）</h4>
+        <p>新年の幕開けを祝い、一年の無事と世界平和を祈る法要です。</p>
+        <span class="event-tag">法要</span>
+      </div>
+    </div>
+
+    <div class="event-item">
+      <div class="event-date"><div class="month">MAR</div><div class="day">20</div></div>
+      <div class="event-body">
+        <h4>彼岸会（春彼岸）</h4>
+        <p>春の彼岸に合わせて先祖供養の法要を営みます。境内の梅が見頃を迎えます。</p>
+        <span class="event-tag">供養</span>
+      </div>
+    </div>
+
+    <div class="event-item">
+      <div class="event-date"><div class="month">AUG</div><div class="day">13</div></div>
+      <div class="event-body">
+        <h4>盂蘭盆会（お盆法要）</h4>
+        <p>三日間にわたり先祖の霊をお迎えし、感謝と供養を捧げます。盆踊りも開催。</p>
+        <span class="event-tag">法要</span>
+      </div>
+    </div>
+
+    <div class="event-item">
+      <div class="event-date"><div class="month">NOV</div><div class="day">15</div></div>
+      <div class="event-body">
+        <h4>秋の特別座禅会</h4>
+        <p>紅葉に包まれた境内で、一日座禅と法話の特別プログラムを開催します。</p>
+        <span class="event-tag">体験</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="access" id="access">
+  <p class="section-label" style="color:var(--gold)">Access</p>
+  <h2 class="section-title">アクセス</h2>
+  <div class="access-grid">
+    <div>
+      <div class="map-placeholder">🗺 地図を表示</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.8rem;">
+      <div class="access-info">
+        <h4>所在地</h4>
+        <p>〒000-0000<br>京都府京都市東山区瑞雲町1-1</p>
+      </div>
+      <div class="access-info">
+        <h4>拝観時間</h4>
+        <p>9:00 〜 17:00（通年）<br>※ 年末年始は変更あり</p>
+      </div>
+      <div class="access-info">
+        <h4>アクセス</h4>
+        <p>地下鉄東西線「東山駅」より徒歩8分<br>市バス「瑞雲寺前」停留所すぐ</p>
+      </div>
+      <div class="access-info">
+        <h4>お問い合わせ</h4>
+        <p>TEL: 075-000-0000<br>zuiunji@example.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">瑞 雲 寺</div>
+  <p>© 2024 Zuiunji Temple. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
